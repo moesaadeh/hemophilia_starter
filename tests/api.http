@@ -1,0 +1,65 @@
+### Base URL
+@base = http://127.0.0.1:5000
+
+### Health check
+GET {{base}}/
+
+### Create patient (Hemophilia A only)
+POST {{base}}/patients/
+Content-Type: application/json
+
+{
+  "first_name": "Ali",
+  "last_name": "Saadeh",
+  "date_of_birth": "2000-05-10",
+  "phone_number": "5551234567",
+  "bleeding_disorder": "Hemophilia A"
+}
+
+### List patients
+GET {{base}}/patients/
+
+### Add infusion (use returned patient_id, e.g., 1)
+POST {{base}}/infusions/
+Content-Type: application/json
+
+{
+  "product_name": "rFVIII-EHL",
+  "dose_units": 2500,
+  "infusion_time": "2025-09-29 22:45",
+  "patient_id": 1
+}
+
+### List infusions
+GET {{base}}/infusions/
+
+### Add bleed
+POST {{base}}/bleeds/
+Content-Type: application/json
+
+{
+  "bleed_type": "joint",
+  "severity": "moderate",
+  "location": "left knee",
+  "start_time": "2025-09-29 21:15",
+  "end_time": "2025-09-29 23:00",
+  "patient_id": 1
+}
+
+### List bleeds
+GET {{base}}/bleeds/
+
+### Add lab result
+POST {{base}}/labs/
+Content-Type: application/json
+
+{
+  "test_name": "Factor VIII Activity",
+  "result_value": 42.5,
+  "unit": "%",
+  "test_date": "2025-09-29",
+  "patient_id": 1
+}
+
+### List labs
+GET {{base}}/labs/
